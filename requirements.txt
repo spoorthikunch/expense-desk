@@ -1,0 +1,7 @@
+pytest
+fastapi
+uvicorn
+sqlalchemy
+pydantic
+pyjwt
+httpx
