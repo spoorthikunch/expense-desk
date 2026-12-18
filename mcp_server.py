@@ -40,6 +40,16 @@ def get_claim(claim_id: str) -> dict:
     data, error = _request("GET", f"/reimbursment/{claim_id}")
     return {"error": error} if error else data
 
+@mcp.tool()
+def submit_claim(amount:float, desc:str, category:str, idempotency_key:str)->dict:
+    "Submit a new expense claim. Pass one idempotency_key per logical claim (a new uuid4) and reuse the same key if you retry."
+    data,error=_request("POST","/reimbursment",json={"amount":amount,"desc":desc,"category":category},headers={"Idempotency-key":idempotency_key})
+    return {"error":error} if error else data
+@mcp.tool()
+def approve_claim(claim_id:str)->dict:
+    "Managers-only and human must confirm before its called"
+    data,error=_request('POST',f"/reimbursment/{claim_id}/approve")
+    return {"error":error} if error else data
 if __name__ == "__main__":
     mcp.run()
 
